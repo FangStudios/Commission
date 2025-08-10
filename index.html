@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Sales Commission Calculator</title>
+</head>
+<body>
+<h2>Sales Commission Calculator</h2>
+<script>
+    let subtotal = 0;
+    let input;
+
+    // Posttest loop (do-while)
+    do {
+        input = prompt("Enter sale amount (or type 'Done' to finish):");
+
+        // Only process if it's not 'Done' and is a valid number
+        if (input !== "Done") {
+            let saleAmount = parseFloat(input);
+            if (!isNaN(saleAmount) && saleAmount > 0) {
+                subtotal += saleAmount;
+            } else {
+                alert("Please enter a valid positive number or 'Done'.");
+            }
+        }
+    } while (input !== "Done");
+
+    // Determine commission rate
+    let commissionRate = 0;
+    if (subtotal >= 0.01 && subtotal <= 499.99) {
+        commissionRate = 0.05;
+    } else if (subtotal >= 500 && subtotal <= 999.99) {
+        commissionRate = 0.10;
+    } else if (subtotal >= 1000) {
+        commissionRate = 0.15;
+    }
+
+    // Calculate commission and total earnings
+    let commissionEarned = subtotal * commissionRate;
+    let totalEarnings = subtotal + commissionEarned;
+
+    // Format as currency
+    let formatCurrency = amount => "$" + amount.toFixed(2);
+    let formatPercent = rate => (rate * 100).toFixed(0) + "%";
+
+    // Output (one statement only)
+    document.write(
+        `<p>Subtotal: ${formatCurrency(subtotal)}<br>
+        Commission Rate: ${formatPercent(commissionRate)}<br>
+        Commission Earned: ${formatCurrency(commissionEarned)}<br>
+        Total Earnings: ${formatCurrency(totalEarnings)}</p>`
+    );
+</script>
+</body>
+</html>
